@@ -11,7 +11,7 @@ export const seo = defineType({
   title: 'SEO & Social',
   type: 'object',
   icon: SearchIcon,
-  options: {collapsible: true, collapsed: true},
+  options: {collapsible: false},
   fields: [
     defineField({
       name: 'metaTitle',
