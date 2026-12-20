@@ -61,10 +61,10 @@ export default function NavMenu({
     <>
       {/* Desktop */}
       <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-        <ul className="flex items-center gap-7 text-[15px] font-medium">
+        <ul className="flex items-center gap-7 font-display text-xl font-extrabold uppercase tracking-[0.06em]">
           {items.map((item) => {
             const active = isActive(pathname, item.href)
-            const linkClass = `inline-flex min-h-11 items-center border-b-2 transition-colors ${
+            const linkClass = `inline-flex min-h-11 items-center border-b-[3px] transition-colors ${
               active ? 'border-orange text-orange' : 'border-transparent hover:text-orange'
             }`
             return (
@@ -82,7 +82,7 @@ export default function NavMenu({
                   <span className={linkClass}>{item.label}</span>
                 )}
                 {item.children.length > 0 && (
-                  <ul className="invisible absolute left-0 top-full min-w-56 border border-line bg-cab py-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul className="invisible absolute left-0 top-full min-w-56 border border-line bg-cab py-2 font-sans text-[15px] font-medium normal-case tracking-normal opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                     {item.children.map((child) => (
                       <li key={child.key}>
                         <Link
@@ -110,12 +110,12 @@ export default function NavMenu({
       {/* Mobile */}
       <button
         type="button"
-        className="inline-flex min-h-11 items-center gap-3 border border-line px-4 font-mono text-sm uppercase tracking-[0.1em] lg:hidden"
+        className="inline-flex size-12 items-center justify-center border border-line lg:hidden"
+        aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
       >
-        {open ? 'Close' : 'Menu'}
         <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none">
           {open ? (
             <path d="M3 1l12 10M15 1L3 11" stroke="currentColor" strokeWidth="1.75" />

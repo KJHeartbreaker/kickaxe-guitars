@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import Logo from '@/app/components/Logo'
 import ResolvedLink from '@/app/components/ResolvedLink'
+import {telHref} from '@/app/components/shop'
 import type {DereferencedLink, FooterData, ShopInfo} from '@/sanity/lib/types'
 
 const platformLabels: Record<string, string> = {
@@ -30,17 +31,17 @@ export default function Footer({
       <div className="border-t border-line bg-ink">
         <div className="wrap flex flex-col gap-12 pt-16 pb-8">
           <div className="flex flex-wrap justify-between gap-x-16 gap-y-10">
-            <div className="flex flex-[1_1_280px] flex-col gap-4">
+            <div className="flex flex-[1_1_200px] flex-col gap-4">
               <Link href="/" aria-label="Kickaxe Guitars home" className="self-start">
                 <Logo className="h-16 w-auto sm:h-18" />
               </Link>
               {footer?.blurb && <p className="max-w-[22em] text-[15px] text-muted">{footer.blurb}</p>}
             </div>
-            <div className="flex flex-wrap gap-x-16 gap-y-8 text-[15px]">
+            <div className="flex flex-col gap-8 font-display text-lg font-extrabold sm:flex-row sm:flex-wrap sm:gap-x-12 sm:text-xl uppercase tracking-[0.06em]">
               {footer?.columns?.map((column) => (
                 <div key={column._key} className="flex flex-col gap-2.5">
                   {column.title && (
-                    <h2 className="font-mono text-xs tracking-[0.12em] text-muted uppercase">{stegaClean(column.title)}</h2>
+                    <h2 className="font-mono text-xs font-normal tracking-[0.12em] text-muted uppercase">{stegaClean(column.title)}</h2>
                   )}
                   {column.links?.map(
                     (item) =>
@@ -58,7 +59,7 @@ export default function Footer({
               ))}
               {hours.length > 0 && (
                 <div className="flex flex-col gap-2.5">
-                  <h2 className="font-mono text-xs tracking-[0.12em] text-muted uppercase">Hours</h2>
+                  <h2 className="font-mono text-xs font-normal tracking-[0.12em] text-muted uppercase">Hours</h2>
                   {hours.map((row) => (
                     <span key={row._key}>
                       {row.days} {row.opens}–{row.closes}
@@ -66,9 +67,36 @@ export default function Footer({
                   ))}
                 </div>
               )}
+              {(shopInfo?.phone || shopInfo?.email || shopInfo?.address) && (
+                <div className="flex flex-col gap-2.5">
+                  <h2 className="font-mono text-xs font-normal tracking-[0.12em] text-muted uppercase">Visit</h2>
+                  {shopInfo?.phone && (
+                    <a href={telHref(stegaClean(shopInfo.phone))} className="hover:text-orange">
+                      {shopInfo.phone}
+                    </a>
+                  )}
+                  {shopInfo?.email && (
+                    <a href={`mailto:${stegaClean(shopInfo.email)}`} className="hover:text-orange">
+                      {shopInfo.email}
+                    </a>
+                  )}
+                  {shopInfo?.address && (
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        stegaClean([shopInfo.address, shopInfo.cityLine].filter(Boolean).join(', ')),
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-orange"
+                    >
+                      {shopInfo.address}
+                    </a>
+                  )}
+                </div>
+              )}
               {footer?.social?.length ? (
                 <div className="flex flex-col gap-2.5">
-                  <h2 className="font-mono text-xs tracking-[0.12em] text-muted uppercase">Follow</h2>
+                  <h2 className="font-mono text-xs font-normal tracking-[0.12em] text-muted uppercase">Follow</h2>
                   {footer.social.map(
                     (social) =>
                       social.url && (
