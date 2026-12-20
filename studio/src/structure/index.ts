@@ -5,6 +5,7 @@ import {StackCompactIcon} from '@sanity/icons/StackCompact'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {ControlsIcon} from '@sanity/icons/Controls'
+import {BasketIcon} from '@sanity/icons/Basket'
 import type {StructureResolver} from 'sanity/structure'
 
 /**
@@ -22,6 +23,8 @@ export const structure: StructureResolver = (S) =>
         .icon(HomeIcon)
         .child(S.document().schemaType('homePage').documentId('homePage')),
       S.documentTypeListItem('page').title('Pages').icon(DocumentIcon),
+      // Newest first (the first ordering on the guitar type).
+      S.documentTypeListItem('guitar').title('Guitars in stock').icon(BasketIcon),
       S.divider(),
       S.listItem()
         .title('Site')

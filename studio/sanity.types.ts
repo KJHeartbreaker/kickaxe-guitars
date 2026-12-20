@@ -137,6 +137,24 @@ export type VisitShop = {
   anchor?: string;
 };
 
+export type InStock = {
+  _type: "inStock";
+  disabled?: boolean;
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  show?: "all" | "electric" | "acoustic" | "bass";
+  layout?: "grid" | "row";
+  count?: number;
+  filters?: "auto" | "always" | "never";
+  linkLabel?: string;
+  link?: Link;
+  background?: "ink" | "cab" | "bone";
+  spacing?: "normal" | "compact";
+  divider?: boolean;
+  anchor?: string;
+};
+
 export type CardGrid = {
   _type: "cardGrid";
   disabled?: boolean;
@@ -437,6 +455,44 @@ export type Redirect = {
   permanent?: boolean;
 };
 
+export type Guitar = {
+  _id: string;
+  _type: "guitar";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  brand: string;
+  name: string;
+  type: "electric" | "acoustic" | "bass";
+  price: number;
+  listPrice?: number;
+  condition: "new" | "used";
+  status: "forSale" | "sold";
+  images: Array<{
+    _key: string;
+  } & Figure>;
+  detail: string;
+  description?: string;
+  specs?: Array<{
+    label?: string;
+    value?: string;
+    _type: "spec";
+    _key: string;
+  }>;
+  leftHanded?: boolean;
+  caseIncluded?: boolean;
+  hasPickup?: boolean;
+  stockNumber: string;
+  listedOn?: string;
+  slug: Slug;
+};
+
+export type Slug = {
+  _type: "slug";
+  current: string;
+  source?: string;
+};
+
 export type Page = {
   _id: string;
   _type: "page";
@@ -457,6 +513,8 @@ export type Page = {
   } & SingleColumn | {
     _key: string;
   } & CardGrid | {
+    _key: string;
+  } & InStock | {
     _key: string;
   } & VisitShop | {
     _key: string;
@@ -480,12 +538,6 @@ export type Page = {
   seo?: Seo;
 };
 
-export type Slug = {
-  _type: "slug";
-  current: string;
-  source?: string;
-};
-
 export type HomePage = {
   _id: string;
   _type: "homePage";
@@ -504,6 +556,8 @@ export type HomePage = {
   } & SingleColumn | {
     _key: string;
   } & CardGrid | {
+    _key: string;
+  } & InStock | {
     _key: string;
   } & VisitShop | {
     _key: string;
@@ -852,5 +906,5 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = SanityImageAssetReference | CallToAction | ColumnsSection | ContactFormSection | AccordionList | Marquee | DividerImage | Gallery | MediaText | RichTextSection | VisitShop | CardGrid | SingleColumn | TwoColumn | HeroSection | PageTitle | ColumnAccordion | ColumnImagePair | ColumnImage | ColumnText | CardGridItem | NavItem | Accordion | Figure | SocialLink | Seo | BlockContentTextOnly | BlockContent | Button | PageReference | HomePageReference | Link | Redirect | Page | Slug | HomePage | SanityImageCrop | SanityImageHotspot | Footer | Navigation | Settings | SanityAssistInstructionTask | SanityAssistTaskStatus | SanityAssistSchemaTypeAnnotations | SanityAssistOutputType | SanityAssistOutputField | AssistInstructionContextReference | SanityAssistInstructionContext | AssistInstructionContext | SanityAssistInstructionUserInput | SanityAssistInstructionPrompt | SanityAssistInstructionFieldRef | SanityAssistInstruction | SanityAssistSchemaTypeField | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes = SanityImageAssetReference | CallToAction | ColumnsSection | ContactFormSection | AccordionList | Marquee | DividerImage | Gallery | MediaText | RichTextSection | VisitShop | InStock | CardGrid | SingleColumn | TwoColumn | HeroSection | PageTitle | ColumnAccordion | ColumnImagePair | ColumnImage | ColumnText | CardGridItem | NavItem | Accordion | Figure | SocialLink | Seo | BlockContentTextOnly | BlockContent | Button | PageReference | HomePageReference | Link | Redirect | Guitar | Slug | Page | HomePage | SanityImageCrop | SanityImageHotspot | Footer | Navigation | Settings | SanityAssistInstructionTask | SanityAssistTaskStatus | SanityAssistSchemaTypeAnnotations | SanityAssistOutputType | SanityAssistOutputField | AssistInstructionContextReference | SanityAssistInstructionContext | AssistInstructionContext | SanityAssistInstructionUserInput | SanityAssistInstructionPrompt | SanityAssistInstructionFieldRef | SanityAssistInstruction | SanityAssistSchemaTypeField | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
 
