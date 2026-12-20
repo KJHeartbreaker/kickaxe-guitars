@@ -13,6 +13,7 @@ export const pageBuilderMembers = [
   defineArrayMember({type: 'twoColumn'}),
   defineArrayMember({type: 'singleColumn'}),
   defineArrayMember({type: 'cardGrid'}),
+  defineArrayMember({type: 'inStock'}),
   defineArrayMember({type: 'visitShop'}),
   defineArrayMember({type: 'richTextSection'}),
   defineArrayMember({type: 'mediaText'}),

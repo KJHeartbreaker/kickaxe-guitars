@@ -9,6 +9,7 @@ import Cta from '@/app/components/blocks/Cta'
 import DividerImage from '@/app/components/blocks/DividerImage'
 import Gallery from '@/app/components/blocks/Gallery'
 import Hero from '@/app/components/blocks/Hero'
+import InStock from '@/app/components/blocks/InStock'
 import Marquee from '@/app/components/blocks/Marquee'
 import MediaText from '@/app/components/blocks/MediaText'
 import PageTitle from '@/app/components/blocks/PageTitle'
@@ -34,6 +35,7 @@ const Blocks: Record<PageBuilderSection['_type'], ComponentType<{block: any; ind
   twoColumn: TwoColumn,
   singleColumn: SingleColumn,
   cardGrid: CardGrid,
+  inStock: InStock,
   visitShop: VisitShop,
   richTextSection: RichText,
   mediaText: MediaText,

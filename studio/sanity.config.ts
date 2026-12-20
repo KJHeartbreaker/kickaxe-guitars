@@ -38,6 +38,8 @@ function resolveHref(documentType?: string, slug?: string): string | undefined {
       return '/'
     case 'page':
       return slug ? `/${slug}` : undefined
+    case 'guitar':
+      return slug ? `/guitars/${slug}` : undefined
     default:
       console.warn('Invalid document type:', documentType)
       return undefined
@@ -72,6 +74,10 @@ export default defineConfig({
             filter: `_type == "homePage"`,
           },
           {
+            route: '/guitars/:slug',
+            filter: `_type == "guitar" && slug.current == $slug`,
+          },
+          {
             route: '/:slug',
             filter: `_type == "page" && slug.current == $slug || _id == $slug`,
           },
@@ -93,6 +99,21 @@ export default defineConfig({
                 {
                   title: doc?.name || 'Untitled',
                   href: resolveHref('page', doc?.slug)!,
+                },
+              ],
+            }),
+          }),
+          guitar: defineLocations({
+            select: {
+              brand: 'brand',
+              name: 'name',
+              slug: 'slug.current',
+            },
+            resolve: (doc) => ({
+              locations: [
+                {
+                  title: [doc?.brand, doc?.name].filter(Boolean).join(' ') || 'Untitled guitar',
+                  href: resolveHref('guitar', doc?.slug)!,
                 },
               ],
             }),

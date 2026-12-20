@@ -7,6 +7,7 @@ import {footer} from './singletons/footer'
 import {homePage} from './documents/homePage'
 import {page} from './documents/page'
 import {redirect} from './documents/redirect'
+import {guitar} from './documents/guitar'
 
 // Shared objects / primitives
 import {link} from './objects/link'
@@ -25,6 +26,7 @@ import {heroSection} from './objects/blocks/heroSection'
 import {twoColumn} from './objects/blocks/twoColumn'
 import {singleColumn} from './objects/blocks/singleColumn'
 import {cardGrid, cardGridItem} from './objects/blocks/cardGrid'
+import {inStock} from './objects/blocks/inStock'
 import {visitShop} from './objects/blocks/visitShop'
 import {pageTitle} from './objects/blocks/pageTitle'
 import {richTextSection} from './objects/blocks/richTextSection'
@@ -49,6 +51,7 @@ export const schemaTypes = [
   // Documents
   homePage,
   page,
+  guitar,
   redirect,
   // Shared objects
   link,
@@ -72,6 +75,7 @@ export const schemaTypes = [
     twoColumn,
     singleColumn,
     cardGrid,
+    inStock,
     visitShop,
     richTextSection,
     mediaText,

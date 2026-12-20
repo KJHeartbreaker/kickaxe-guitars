@@ -1,7 +1,8 @@
 'use client'
 
+import {useSearchParams} from 'next/navigation'
 import Script from 'next/script'
-import {startTransition, useActionState, useState} from 'react'
+import {startTransition, Suspense, useActionState, useEffect, useState} from 'react'
 
 import {submitContactForm, type ContactFormState} from '@/app/actions'
 
@@ -28,6 +29,23 @@ function getRecaptchaToken(siteKey: string): Promise<string> {
 const fieldClass =
   'min-h-12 w-full border border-line bg-ink px-4 py-3 text-bone placeholder:text-muted focus:border-orange focus:outline-none'
 const labelClass = 'font-mono text-xs tracking-[0.12em] uppercase text-muted'
+
+/**
+ * "Ask about this guitar" sends people here with ?guitar=KX-0142, Godin 5th Avenue Kingpin.
+ * This starts their message with that, once, if they haven't typed anything yet. It sits
+ * beside the form (not around it) so the form itself is still part of the prebuilt page.
+ */
+function MessagePrefill() {
+  const guitar = useSearchParams().get('guitar')
+  useEffect(() => {
+    const field = document.getElementById('cf-message') as HTMLTextAreaElement | null
+    const text = guitar?.replace(/\s+/g, ' ').trim().slice(0, 120)
+    if (!field || !text || field.value) return
+    field.value = `Question about ${text}: `
+    field.setSelectionRange(field.value.length, field.value.length)
+  }, [guitar])
+  return null
+}
 
 export default function ContactFormFields({
   submitLabel,
@@ -77,6 +95,9 @@ export default function ContactFormFields({
     {recaptchaSiteKey && (
       <Script src={`https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`} />
     )}
+    <Suspense fallback={null}>
+      <MessagePrefill />
+    </Suspense>
     <form action={action} onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
       <div className="flex flex-col gap-2">
         <label htmlFor="cf-name" className={labelClass}>

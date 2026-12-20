@@ -1,6 +1,6 @@
 import {MetadataRoute} from 'next'
 import {sanityFetch} from '@/sanity/lib/live'
-import {sitemapData} from '@/sanity/lib/queries'
+import {guitarSitemapData, sitemapData} from '@/sanity/lib/queries'
 import {headers} from 'next/headers'
 
 /**
@@ -10,6 +10,7 @@ import {headers} from 'next/headers'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allPages = await sanityFetch({query: sitemapData})
+  const allGuitars = await sanityFetch({query: guitarSitemapData})
   const headersList = await headers()
   const domain = headersList.get('host') as string
 
@@ -31,6 +32,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: 'monthly',
       })
     }
+  }
+
+  // Sold guitars keep their page for anyone with the link, but stay out of the sitemap.
+  for (const guitar of allGuitars?.data ?? []) {
+    sitemap.push({
+      url: `${domain}/guitars/${guitar.slug}`,
+      lastModified: guitar._updatedAt || new Date(),
+      priority: 0.6,
+      changeFrequency: 'weekly',
+    })
   }
 
   return sitemap
