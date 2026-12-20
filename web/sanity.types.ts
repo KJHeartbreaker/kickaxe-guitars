@@ -686,6 +686,36 @@ export type Settings = {
   };
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?: "active" | "archiving" | "unarchiving" | "archived" | "published" | "publishing" | "scheduled" | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
 export type SanityAssistInstructionTask = {
   _type: "sanity.assist.instructionTask";
   path?: string;
@@ -809,6 +839,32 @@ export type SanityAssistSchemaTypeField = {
   } & SanityAssistInstruction>;
 };
 
+export type MediaFolderReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "media.folder";
+};
+
+export type MediaFolder = {
+  _id: string;
+  _type: "media.folder";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  parent?: MediaFolderReference;
+};
+
+export type MediaTag = {
+  _id: string;
+  _type: "media.tag";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: Slug;
+};
+
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -906,7 +962,7 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = SanityImageAssetReference | CallToAction | ColumnsSection | ContactFormSection | AccordionList | Marquee | DividerImage | Gallery | MediaText | RichTextSection | VisitShop | InStock | CardGrid | SingleColumn | TwoColumn | HeroSection | PageTitle | ColumnAccordion | ColumnImagePair | ColumnImage | ColumnText | CardGridItem | NavItem | Accordion | Figure | SocialLink | Seo | BlockContentTextOnly | BlockContent | Button | PageReference | HomePageReference | Link | Redirect | Guitar | Slug | Page | HomePage | SanityImageCrop | SanityImageHotspot | Footer | Navigation | Settings | SanityAssistInstructionTask | SanityAssistTaskStatus | SanityAssistSchemaTypeAnnotations | SanityAssistOutputType | SanityAssistOutputField | AssistInstructionContextReference | SanityAssistInstructionContext | AssistInstructionContext | SanityAssistInstructionUserInput | SanityAssistInstructionPrompt | SanityAssistInstructionFieldRef | SanityAssistInstruction | SanityAssistSchemaTypeField | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes = SanityImageAssetReference | CallToAction | ColumnsSection | ContactFormSection | AccordionList | Marquee | DividerImage | Gallery | MediaText | RichTextSection | VisitShop | InStock | CardGrid | SingleColumn | TwoColumn | HeroSection | PageTitle | ColumnAccordion | ColumnImagePair | ColumnImage | ColumnText | CardGridItem | NavItem | Accordion | Figure | SocialLink | Seo | BlockContentTextOnly | BlockContent | Button | PageReference | HomePageReference | Link | Redirect | Guitar | Slug | Page | HomePage | SanityImageCrop | SanityImageHotspot | Footer | Navigation | Settings | SanityReleaseMetadata | SystemRelease | SanityAssistInstructionTask | SanityAssistTaskStatus | SanityAssistSchemaTypeAnnotations | SanityAssistOutputType | SanityAssistOutputField | AssistInstructionContextReference | SanityAssistInstructionContext | AssistInstructionContext | SanityAssistInstructionUserInput | SanityAssistInstructionPrompt | SanityAssistInstructionFieldRef | SanityAssistInstruction | SanityAssistSchemaTypeField | MediaFolderReference | MediaFolder | MediaTag | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
 
 // Source: sanity/lib/queries.ts
 // Variable: settingsQuery
@@ -960,7 +1016,7 @@ export type SettingsQueryResult = {
       _type: "link";
       linkType?: "email" | "href" | "page" | "phone" | "section";
       href?: string;
-      page: string | "";
+      page: string | "" | null;
       phone?: string;
       email?: string;
       section?: string;
@@ -973,7 +1029,7 @@ export type SettingsQueryResult = {
       _type: "link";
       linkType?: "email" | "href" | "page" | "phone" | "section";
       href?: string;
-      page: string | "";
+      page: string | "" | null;
       phone?: string;
       email?: string;
       section?: string;
@@ -993,7 +1049,7 @@ export type NavigationQueryResult = {
       _type: "link";
       linkType?: "email" | "href" | "page" | "phone" | "section";
       href?: string;
-      page: string | "";
+      page: string | "" | null;
       phone?: string;
       email?: string;
       section?: string;
@@ -1006,7 +1062,7 @@ export type NavigationQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1021,7 +1077,7 @@ export type NavigationQueryResult = {
       _type: "link";
       linkType?: "email" | "href" | "page" | "phone" | "section";
       href?: string;
-      page: string | "";
+      page: string | "" | null;
       phone?: string;
       email?: string;
       section?: string;
@@ -1048,7 +1104,7 @@ export type FooterQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1092,7 +1148,7 @@ export type HomePageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -1124,7 +1180,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1141,7 +1197,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1173,7 +1229,7 @@ export type HomePageQueryResult = {
       _type: "link";
       linkType?: "email" | "href" | "page" | "phone" | "section";
       href?: string;
-      page: string | "";
+      page: string | "" | null;
       phone?: string;
       email?: string;
       section?: string;
@@ -1194,7 +1250,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1227,7 +1283,7 @@ export type HomePageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -1276,7 +1332,7 @@ export type HomePageQueryResult = {
             _type: "link";
             linkType?: "email" | "href" | "page" | "phone" | "section";
             href?: string;
-            page: string | "";
+            page: string | "" | null;
             phone?: string;
             email?: string;
             section?: string;
@@ -1314,7 +1370,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1370,7 +1426,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1419,7 +1475,7 @@ export type HomePageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -1442,7 +1498,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1473,7 +1529,7 @@ export type HomePageQueryResult = {
       _type: "link";
       linkType?: "email" | "href" | "page" | "phone" | "section";
       href?: string;
-      page: string | "";
+      page: string | "" | null;
       phone?: string;
       email?: string;
       section?: string;
@@ -1534,7 +1590,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1551,7 +1607,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1591,7 +1647,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1640,7 +1696,7 @@ export type HomePageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -1677,7 +1733,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1726,7 +1782,7 @@ export type HomePageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -1755,7 +1811,7 @@ export type HomePageQueryResult = {
       _type: "link";
       linkType?: "email" | "href" | "page" | "phone" | "section";
       href?: string;
-      page: string | "";
+      page: string | "" | null;
       phone?: string;
       email?: string;
       section?: string;
@@ -1795,7 +1851,7 @@ export type HomePageQueryResult = {
             _type: "link";
             linkType?: "email" | "href" | "page" | "phone" | "section";
             href?: string;
-            page: string | "";
+            page: string | "" | null;
             phone?: string;
             email?: string;
             section?: string;
@@ -1820,7 +1876,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1848,7 +1904,7 @@ export type HomePageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -1897,7 +1953,7 @@ export type HomePageQueryResult = {
             _type: "link";
             linkType?: "email" | "href" | "page" | "phone" | "section";
             href?: string;
-            page: string | "";
+            page: string | "" | null;
             phone?: string;
             email?: string;
             section?: string;
@@ -1934,7 +1990,7 @@ export type HomePageQueryResult = {
             _type: "link";
             linkType?: "email" | "href" | "page" | "phone" | "section";
             href?: string;
-            page: string | "";
+            page: string | "" | null;
             phone?: string;
             email?: string;
             section?: string;
@@ -1959,7 +2015,7 @@ export type HomePageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -1987,7 +2043,7 @@ export type HomePageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -2036,7 +2092,7 @@ export type HomePageQueryResult = {
             _type: "link";
             linkType?: "email" | "href" | "page" | "phone" | "section";
             href?: string;
-            page: string | "";
+            page: string | "" | null;
             phone?: string;
             email?: string;
             section?: string;
@@ -2121,7 +2177,7 @@ export type GetPageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -2153,7 +2209,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -2170,7 +2226,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -2202,7 +2258,7 @@ export type GetPageQueryResult = {
       _type: "link";
       linkType?: "email" | "href" | "page" | "phone" | "section";
       href?: string;
-      page: string | "";
+      page: string | "" | null;
       phone?: string;
       email?: string;
       section?: string;
@@ -2223,7 +2279,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -2256,7 +2312,7 @@ export type GetPageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -2305,7 +2361,7 @@ export type GetPageQueryResult = {
             _type: "link";
             linkType?: "email" | "href" | "page" | "phone" | "section";
             href?: string;
-            page: string | "";
+            page: string | "" | null;
             phone?: string;
             email?: string;
             section?: string;
@@ -2343,7 +2399,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -2399,7 +2455,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -2448,7 +2504,7 @@ export type GetPageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -2471,7 +2527,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -2502,7 +2558,7 @@ export type GetPageQueryResult = {
       _type: "link";
       linkType?: "email" | "href" | "page" | "phone" | "section";
       href?: string;
-      page: string | "";
+      page: string | "" | null;
       phone?: string;
       email?: string;
       section?: string;
@@ -2563,7 +2619,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -2580,7 +2636,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -2620,7 +2676,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -2669,7 +2725,7 @@ export type GetPageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -2706,7 +2762,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -2755,7 +2811,7 @@ export type GetPageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -2784,7 +2840,7 @@ export type GetPageQueryResult = {
       _type: "link";
       linkType?: "email" | "href" | "page" | "phone" | "section";
       href?: string;
-      page: string | "";
+      page: string | "" | null;
       phone?: string;
       email?: string;
       section?: string;
@@ -2824,7 +2880,7 @@ export type GetPageQueryResult = {
             _type: "link";
             linkType?: "email" | "href" | "page" | "phone" | "section";
             href?: string;
-            page: string | "";
+            page: string | "" | null;
             phone?: string;
             email?: string;
             section?: string;
@@ -2849,7 +2905,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -2877,7 +2933,7 @@ export type GetPageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -2926,7 +2982,7 @@ export type GetPageQueryResult = {
             _type: "link";
             linkType?: "email" | "href" | "page" | "phone" | "section";
             href?: string;
-            page: string | "";
+            page: string | "" | null;
             phone?: string;
             email?: string;
             section?: string;
@@ -2963,7 +3019,7 @@ export type GetPageQueryResult = {
             _type: "link";
             linkType?: "email" | "href" | "page" | "phone" | "section";
             href?: string;
-            page: string | "";
+            page: string | "" | null;
             phone?: string;
             email?: string;
             section?: string;
@@ -2988,7 +3044,7 @@ export type GetPageQueryResult = {
         _type: "link";
         linkType?: "email" | "href" | "page" | "phone" | "section";
         href?: string;
-        page: string | "";
+        page: string | "" | null;
         phone?: string;
         email?: string;
         section?: string;
@@ -3016,7 +3072,7 @@ export type GetPageQueryResult = {
           _type: "link";
           linkType?: "email" | "href" | "page" | "phone" | "section";
           href?: string;
-          page: string | "";
+          page: string | "" | null;
           phone?: string;
           email?: string;
           section?: string;
@@ -3065,7 +3121,7 @@ export type GetPageQueryResult = {
             _type: "link";
             linkType?: "email" | "href" | "page" | "phone" | "section";
             href?: string;
-            page: string | "";
+            page: string | "" | null;
             phone?: string;
             email?: string;
             section?: string;
