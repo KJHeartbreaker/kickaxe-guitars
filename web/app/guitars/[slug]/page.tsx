@@ -3,11 +3,13 @@ import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {stegaClean} from 'next-sanity'
 
+import JsonLd from '@/app/components/JsonLd'
 import GuitarGallery from '@/app/components/GuitarGallery'
 import {formatPrice, guitarTypes} from '@/app/components/guitars'
 import {telHref} from '@/app/components/shop'
 import {sanityFetch} from '@/sanity/lib/live'
 import {getGuitarQuery, guitarSlugs} from '@/sanity/lib/queries'
+import {getSiteUrl} from '@/sanity/lib/site'
 import {resolveOpenGraphImage} from '@/sanity/lib/utils'
 
 /**
@@ -59,7 +61,37 @@ export default async function GuitarPage(props: PageProps<'/guitars/[slug]'>) {
   const used = stegaClean(guitar.condition) === 'used'
   // A regular price only counts when it is higher than the price.
   const onSale = typeof guitar.listPrice === 'number' && (guitar.price ?? 0) < guitar.listPrice
+  const siteUrl = await getSiteUrl()
   const gridHref = `/${guitar.gridPage || 'guitars'}`
+  const image = resolveOpenGraphImage(guitar.images?.[0])?.url
+  const productLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: stegaClean(title),
+    ...(guitar.brand && {brand: {'@type': 'Brand', name: stegaClean(guitar.brand)}}),
+    ...(guitar.stockNumber && {sku: stegaClean(guitar.stockNumber)}),
+    ...(guitar.detail && {description: stegaClean(guitar.detail)}),
+    ...(image && {image}),
+    itemCondition: used ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
+    ...(typeof guitar.price === 'number' && {
+      offers: {
+        '@type': 'Offer',
+        url: `${siteUrl}/guitars/${stegaClean(guitar.slug)}`,
+        price: guitar.price,
+        priceCurrency: 'CAD',
+        availability: sold ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+      },
+    }),
+  }
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/`},
+      {'@type': 'ListItem', position: 2, name: 'Guitars', item: `${siteUrl}/guitars`},
+      {'@type': 'ListItem', position: 3, name: stegaClean(title)},
+    ],
+  }
   const askHref = `/contact?${new URLSearchParams({
     guitar: [guitar.stockNumber, title].filter(Boolean).join(', '),
   }).toString()}`
@@ -76,6 +108,8 @@ export default async function GuitarPage(props: PageProps<'/guitars/[slug]'>) {
 
   return (
     <article className="wrap pt-10 pb-20 lg:pt-14 lg:pb-28">
+      <JsonLd data={productLd} />
+      <JsonLd data={breadcrumbLd} />
       <nav aria-label="Breadcrumb" className="font-mono text-[13px] tracking-[0.12em] text-muted uppercase">
         <Link href="/" className="hover:text-orange">
           Home
