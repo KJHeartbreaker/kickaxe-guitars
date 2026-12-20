@@ -163,7 +163,7 @@ export const getPageQuery = defineQuery(`
 `)
 
 export const sitemapData = defineQuery(`
-  *[_type == "page" && defined(slug.current)] | order(_updatedAt desc) {
+  *[_type == "page" && defined(slug.current) && seo.noIndex != true] | order(_updatedAt desc) {
     "slug": slug.current,
     _type,
     _updatedAt,

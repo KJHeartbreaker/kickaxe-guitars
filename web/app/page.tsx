@@ -1,9 +1,12 @@
 import type {Metadata} from 'next'
 
+import JsonLd from '@/app/components/JsonLd'
 import PageBuilder from '@/app/components/PageBuilder'
 import {sanityFetch} from '@/sanity/lib/live'
-import {homePageQuery} from '@/sanity/lib/queries'
-import type {PageBuilderDocument} from '@/sanity/lib/types'
+import {buildLocalBusiness} from '@/sanity/lib/localBusiness'
+import {footerQuery, homePageQuery, settingsQuery} from '@/sanity/lib/queries'
+import {getSiteUrl} from '@/sanity/lib/site'
+import type {FooterData, PageBuilderDocument, Settings} from '@/sanity/lib/types'
 import {resolveOpenGraphImage} from '@/sanity/lib/utils'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -29,5 +32,17 @@ export default async function Page() {
     )
   }
 
-  return <PageBuilder page={home as PageBuilderDocument} />
+  const [siteUrl, settings, footer] = await Promise.all([
+    getSiteUrl(),
+    sanityFetch({query: settingsQuery, stega: false}),
+    sanityFetch({query: footerQuery, stega: false}),
+  ])
+  const shop = buildLocalBusiness(siteUrl, settings.data as Settings | null, footer.data as FooterData | null)
+
+  return (
+    <>
+      {shop && <JsonLd data={shop} />}
+      <PageBuilder page={home as PageBuilderDocument} />
+    </>
+  )
 }

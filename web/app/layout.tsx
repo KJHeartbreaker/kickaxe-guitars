@@ -14,6 +14,7 @@ import UtilityBar from '@/app/components/UtilityBar'
 import {sanityFetch, SanityLive} from '@/sanity/lib/live'
 import {footerQuery, navigationQuery, settingsQuery} from '@/sanity/lib/queries'
 import type {FooterData, Navigation, Settings} from '@/sanity/lib/types'
+import {isPreviewSite} from '@/sanity/lib/site'
 import {resolveOpenGraphImage} from '@/sanity/lib/utils'
 import {handleError} from '@/app/client-utils'
 
@@ -46,6 +47,10 @@ export async function generateMetadata(): Promise<Metadata> {
       default: title,
     },
     description,
+    // The approval copy on a Vercel address is never indexed; the real domain is.
+    ...(isPreviewSite(metadataBase?.href ?? '') && {robots: {index: false, follow: false}}),
+    // './' makes each page's canonical its own address, resolved against the Site URL.
+    alternates: {canonical: './'},
     openGraph: {
       images: ogImage ? [ogImage] : [],
     },
